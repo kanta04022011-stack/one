@@ -1,0 +1,65 @@
+/* 固定ヘッダー本体 */
+.site-header {
+  position: fixed;
+  top:0;
+  left:0;
+  right: 0;
+  height: 80px;
+  z-index: 1000;
+  background: rgba(255,255,255,.85);
+  border-bottom: 1px solid rgba(0,0,0,.06);
+}
+
+/* 中身の整列 */
+.site-header .inner {
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 16px;
+}
+
+.gnav a { margin-left: 16px; text-decoration: none; color: #333; }
+
+/* ヘッダーの下に本文を押し下げる（重要） */
+.content {
+  padding-top: 80px;
+  
+}
+
+/* デモ用 */
+.content {
+  max-width:1000px;
+  margin:0 auto;
+  background:#e3e3e3;
+  padding:0 20px;
+}
+.content section {
+  margin-bottom:200px;
+}
+
+.inner {
+  font-size: 25px;
+  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic UI", sans-serif;;
+  
+}
+
+.icon {
+  width: 50px; /* 横幅を300pxにする */
+  height: auto; /* 高さは比率に合わせて自動調整 */
+  margin-right: 30px;
+}
+
+.gnav { margin-left: auto; }
+
+.subject {
+  font-size: 100px;
+    font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans",
+               "Noto Sans JP", "Yu Gothic UI", sans-serif;;
+}
+ .image {
+  width: 45%;
+  .image + .image { margin-left: 40px; }
+ }
