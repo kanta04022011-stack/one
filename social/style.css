@@ -1,296 +1,219 @@
-:root {
-  color-scheme: light;
-  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN",
-    "Yu Gothic", Meiryo, sans-serif;
-  color: #111;
-  background: #ececec;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* 固定ヘッダー本体 */
+.site-header {
+  position: fixed;
+  top:0;
+  left:0;
+  right: 0;
+  height: 80px;
+  z-index: 1000;
+  background: rgba(255,255,255,.85);
+  border-bottom: 1px solid rgba(0,0,0,.06);
 }
 
-* {
-  box-sizing: border-box;
-}
-
-body {
-  min-width: 320px;
-  min-height: 100vh;
-  margin: 0;
-  padding: 48px 24px;
-  background: #ececec;
-}
-
-button {
-  font: inherit;
-}
-
-.quiz-sheet {
-  width: min(940px, 100%);
-  min-height: min(1020px, calc(100vh - 96px));
+/* 中身の整列 */
+.site-header .inner {
+  height: 100%;
   margin: 0 auto;
-  padding: 38px clamp(28px, 8vw, 100px) 64px;
-  background: #fff;
-  display: flex;
-  flex-direction: column;
-}
-
-.quiz-header {
-  position: relative;
-  text-align: center;
-}
-
-.quiz-meta {
-  min-height: 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #737373;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  padding-inline: 16px;
 }
 
-.quiz-meta p {
-  margin: 0;
+.gnav a { margin-left: 16px; text-decoration: none; color: #333; }
+
+/* ヘッダーの下に本文を押し下げる（重要） */
+.content {
+  padding-top: 80px;
+  
 }
 
-.question-number {
-  text-align: left;
+/* デモ用 */
+.content {
+  max-width:1000px;
+  margin:0 auto;
+  background:#e3e3e3;
+  padding:0 20px;
+}
+.content section {
+  margin-bottom:200px;
 }
 
-.progress {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
+.inner {
+  font-size: 40px;
+  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic UI", sans-serif;;
+  
 }
 
-h1 {
-  margin: 18px 0 18px;
-  font-size: clamp(36px, 5vw, 54px);
-  line-height: 1.25;
-  font-weight: 750;
-  letter-spacing: 0.04em;
+.icon {
+  width: 60px; /* 横幅を300pxにする */
+  height: auto; /* 高さは比率に合わせて自動調整 */
+  margin-right: 30px;
 }
 
-.question-text {
-  margin: 20 auto 30px;
-  max-width: 740px;
-  font-size: clamp(25px, 2.2vw, 50px);
-  font-weight: 600;
-  line-height: 1.4;
-  text-align: left;
-  white-space: pre-wrap;
+.gnav { margin-left: auto; }
+
+.subject {
+  font-size: 80px;
+  margin-top: 0px; 
+  margin-left :210px;
+  margin-bottom: 15px;
+   font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic UI", sans-serif;;
 }
 
-.choices {
-  display: grid;
-  gap: 20px;
+.sub {
+  font-size: 30px;
+  margin-top: 95px; 
+  margin-left :210px;
+  margin-bottom: 3px;
+  color: rgb(0, 0, 245);
+  font-weight: 510;
+    font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic UI", sans-serif;;
 }
 
-.choice {
+.card {
+  display: inline-block;
+  position: relative;
+  width: 40%;
+  vertical-align: top;
+}
+
+.card + .card {
+  margin-left: 3%;
+}
+
+.card .image {
+  display: block;
   width: 100%;
-  min-height: 82px;
-  padding: 18px 22px;
-  border: 4px solid #080808;
-  border-radius: 0;
-  background: #fff;
-  color: #111;
-  text-align: left;
-  font-size: clamp(20px, 1.9vw, 30px);
-  font-weight: 600;
-  line-height: 1.55;
-  cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+  border-radius: 16px;
+    box-shadow: 0 4px 12px 0 rgba(0.5, 0.5, 0.5, 0.6);
 }
 
-.choice:not(:disabled):hover {
-  background: #f4f7ff;
-  border-color: #2e5bea;
+.card span {
+  position: absolute;
+  left: 6%;
+  bottom: 8%;
+  color: white;
+  font-size: 75px;
+  font-weight: bold;
+  text-shadow: 0 1px 5px #000;
+  pointer-events: none;
 }
 
-.choice:not(:disabled):active {
-  transform: scale(0.99);
+.subspan {
+  position: absolute;
+  left: 6%;
+  bottom: 17%;
+  color: white;
+  font-size: 40px;
+  text-shadow: 0 1px 5px #000;
+  pointer-events: none;
+
 }
 
-.choice:focus-visible,
-.next-button:focus-visible,
-.next-button1:focus-visible,
-.next-button2:focus-visible {
-  outline: 4px solid #79a6ff;
-  outline-offset: 4px;
+body {
+  background-color: #f5f5f5;
 }
 
-.choice:disabled {
-  cursor: default;
+p {
+      font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic UI", sans-serif;;
 }
 
-.choice.is-correct {
-  border-color: #168447;
-  background: #eff9f2;
+span {
+  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic UI", sans-serif;;
 }
 
-.choice.is-incorrect {
-  border-color: #ca3131;
-  background: #fff2f1;
-}
-
-.result {
-  min-height: 32px;
-  margin: 18px 0 0;
+.btn-warp {
   text-align: center;
+  margin-top: 40px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
   font-size: 18px;
-  font-weight: 700;
-}
-
-.subject-buttons {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
-  width: min(100%, 420px);
-  margin: 24px auto 0;
-}
-
-.next-button,
-.next-button1,
-.next-button2 {
-  width: 100%;
-  min-height: 72px;
-  margin: 0;
-  padding: 16px 20px;
-  border: 0;
-  border-radius: 0;
-  color: #FFFF;
-  font-size: clamp(20px, 3vw, 28px);
-  font-weight: 750;
+  font-weight: bold;
+  color: #fff;
+  background-color: #007bff;
+  border: none;
+  border-radius: 5px;
   cursor: pointer;
-  transition: background-color 140ms ease, transform 140ms ease;
 }
 
-.next-button {
-  background: #2e5bea;
-}
-
-.next-button1 {
-  background: #2e5bea;
-}
-
-.next-button2 {
-  width: min(100%, 420px);
-  margin: 16px auto 0;
-  background: #2e5bea;
-}
-
-a.next-button2[href*="youtube.com"],
-a.next-button2[href*="youtu.be"] {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  text-decoration: none;
-}
-
-.next-button span {
-  margin-left: 10px;
-  font-size: 0.9em;
-}
-
-.next-button:not(:disabled):hover {
-  background: #1939a0;
-}
-
-.next-button2:not(:disabled):hover {
-  background: #1939a0;
-}
-
-.next-button1:not(:disabled):hover {
-  background: #1939a0;
-}
-
-.next-button:not(:disabled):active {
-  transform: translateY(2px);
-}
-
-.next-button1:not(:disabled):active {
-  transform: translateY(2px);
-}
-
-.next-button2:not(:disabled):active {
-  transform: translateY(2px);
-}
-
-.next-button:disabled {
-  background: #a7a7a7;
-  cursor: not-allowed;
-}
-
-@media (max-width: 640px) {
-  body {
-    padding: 0;
-    min-height: 100svh;
+@media (max-width: 1537px) {
+  .inner {
+    font-size: 25px;
   }
 
-  .quiz-sheet {
-    min-height: 100vh;
-    min-height: 100svh;
-    padding: 24px 18px calc(24px + env(safe-area-inset-bottom));
+ .icon {
+  width: 40px; /* 横幅を300pxにする */
+  height: auto; /* 高さは比率に合わせて自動調整 */
+  margin-right: 15px;
+ }
+
+ .gnav {
+  font-size: 15px;
+ }
+
+ .sub {
+  font-size: 20px;
+  margin-top: 100px; 
+  margin-left :12px;
+  margin-bottom: 3px;
+  color: rgb(0, 0, 245);
+  font-weight: 510;
+    font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic UI", sans-serif;;
+ }
+
+ .subject {
+  font-size: 40px;
+  margin-top: 0px; 
+  margin-left :12px;
+  margin-bottom: 15px;
+   font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic UI", sans-serif;;
+ }
+
+   .card {
+    display: block;
+    width: 90%;
+    margin: 0 auto;
   }
 
-  .subject-buttons {
-    width: min(100%, 380px);
-    gap: 10px;
-    margin-top: 18px;
+  .card + .card {
+    margin: 16px auto 0;
   }
 
-  h1 {
-    margin: 20px 0 16px;
+    .card span {
+    font-size: 45px;  /* 社会・理科 */
   }
 
-  .question-text {
-    margin-bottom: 24px;
+  .subspan {
+    font-size: 20px;  /* social studies・science */
+    margin-bottom: 35px;
   }
 
-  .choices {
-    gap: 14px;
+    .sub {
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
 
-  .choice {
-    min-height: 72px;
-    padding: 15px 16px;
-    border-width: 3px;
-  }
-
-  .result {
-    font-size: 16px;
-  }
-
-  .next-button,
-  .next-button1 {
-    min-height: 60px;
-    padding: 12px 8px;
-    font-size: clamp(17px, 5vw, 22px);
-  }
-
-  .next-button2 {
-    width: min(100%, 380px);
-    min-height: 56px;
-    margin-top: 14px;
-    font-size: clamp(18px, 5vw, 22px);
+  .pref-link {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background-color: #e5edff;
+    color: #1649a5;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-  .next-button2 {
-    text-align: center; /* 中央揃え */
-  }
-  .next-button2 {
-    text-decoration: none; /* 下線を消す */
-  }
+ /* スマホ用の @media はここまで */
