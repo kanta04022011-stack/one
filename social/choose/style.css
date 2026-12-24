@@ -1,0 +1,293 @@
+/* 固定ヘッダー本体 */
+.site-header {
+  position: fixed;
+  top:0;
+  left:0;
+  right: 0;
+  height: 80px;
+  z-index: 1000;
+  background: rgba(255,255,255,.85);
+  border-bottom: 1px solid rgba(0,0,0,.06);
+}
+
+/* 中身の整列 */
+.site-header .inner {
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 16px;
+}
+
+.gnav a { margin-left: 16px; text-decoration: none; color: #333; }
+
+/* ヘッダーの下に本文を押し下げる（重要） */
+.content {
+  padding-top: 80px;
+  
+}
+
+body {
+  touch-action: manipulation;
+}
+
+/* デモ用 */
+.content {
+  max-width:1000px;
+  margin:0 auto;
+  background:#e3e3e3;
+  padding:0 20px;
+}
+.content section {
+  margin-bottom:200px;
+}
+
+.inner {
+  font-size: 40px;
+  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic UI", sans-serif;;
+  
+}
+
+.icon {
+  width: 60px; /* 横幅を300pxにする */
+  height: auto; /* 高さは比率に合わせて自動調整 */
+  margin-right: 30px;
+}
+
+.slider {
+  width: 80%;
+  margin: 0px auto 0;
+}
+
+.slider input {
+  width: 100%;
+  margin: 0;
+}
+
+.slider-value {
+  display: block;
+  margin-top: 150px;
+  text-align: center;
+  font-size: 130px;
+  font-weight: bold;
+  width: 2ch;
+font-variant-numeric: tabular-nums;
+font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic UI", sans-serif;;
+}
+
+.slider-btn {
+  flood-color: #727272;
+  display: block;
+  margin-top: 120px;
+  font-size: 32px;
+  cursor: pointer;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: transparent;
+  border: 2px solid #727272;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  padding: 10px 20px;
+  appearance: none;
+  box-sizing: border-box;
+  width: 50px;
+  height: 50px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.gnav { margin-left: auto; }
+
+ /* @mediaをここで閉じる */
+
+
+ .item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+    display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 80%;
+  margin: 0px auto 0;
+ }
+
+
+
+
+
+ p {
+  font-size: 30px;
+  margin-top: 210px; 
+  margin-left :12px;
+  margin-bottom: 3px;
+  font-weight: 510;
+    font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic UI", sans-serif;;
+ }
+
+/* 数直線全体 */
+.slider {
+  width: 80%;
+  max-width: 800px;
+  margin: 30px auto;
+}
+
+/* 目盛りの位置の基準 */
+.scale {
+  position: relative;
+  height: 50px;
+}
+
+/* グレーの目盛り */
+.scale::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 1px;
+  right: 1px;
+  height: 20px;
+
+  background: repeating-linear-gradient(
+    to right,
+    #999 0 2px,
+    transparent 2px 10%
+  );
+
+  border-right: 2px solid #999;
+}
+
+/* 通常のスライダーを透明にする */
+#slider {
+  appearance: none;
+  position: relative;
+  width: 100%;
+  height: 50px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* 青い縦線 */
+#slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 4px;
+  height: 50px;
+  background: #0045df;
+  border-radius: 1px;
+}
+
+/* Firefox用 */
+#slider::-moz-range-thumb {
+  width: 4px;
+  height: 50px;
+  background: #0045df;
+  border: none;
+  border-radius: 1px;
+}
+
+/* 下の数字 */
+.numbers {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 22px;
+  font-weight: 600;
+  font-family: system-ui, sans-serif;
+}
+
+.numbers span {
+  width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.start-btn {
+    display: inline-block;
+  padding: 10px 20px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #fff;
+  background-color: #007bff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+@media (max-width: 1537px) {
+  .inner {
+    font-size: 25px;
+  }
+
+ .icon {
+  width: 40px; /* 横幅を300pxにする */
+  height: auto; /* 高さは比率に合わせて自動調整 */
+  margin-right: 15px;
+ }
+
+ .gnav {
+  font-size: 15px;
+ }
+
+ .sub {
+  font-size: 20px;
+  margin-top: 100px; 
+  margin-left :12px;
+  margin-bottom: 3px;
+  color: rgb(0, 0, 245);
+  font-weight: 510;
+    font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic UI", sans-serif;;
+ }
+
+ .subject {
+  font-size: 40px;
+  margin-top: 0px; 
+  margin-left :12px;
+  margin-bottom: 15px;
+   font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic UI", sans-serif;;
+ }
+}

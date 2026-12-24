@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eeeeee">
-  <title>一問一答</title>
+  <title>社会/神奈川県</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,28 +14,22 @@
         <p id="title" class="question-number"></p>
         <p id="progress" class="progress" aria-live="polite"></p>
       </div>
-      <h1>問題数を選択</h1>
-    
+      <p id="question" class="question-text"></p>
     </header>
-    <input type="range" name="speed" min="1" max="59" value="10" id="example"> 
-    <p id="text" class="text"><span id="current-value"></span></p>
-  <a id="next-link" href="../all_m/?count=10" class="next-button2">次へ</a>
 
-</main>
+    <div id="choices" class="choices" role="group" aria-label="答えを選択してください"></div>
+    <p id="result" class="result" aria-live="polite"></p>
+    <button id="next" class="next-button" type="button">
+      次の問題へ <span aria-hidden="true">→</span>
+    </button>
+  </main>
 
   <script>
-    document.querySelectorAll(".url-button").forEach(button => {
-      button.addEventListener("click", () => {
-        const url = button.dataset.url;
-        if (url) window.location.href = url;
-      });
-    });
-
     let questions = [];
     let current = 0;
 
     async function start() {
-      const response = await fetch("./tokyo_2020_social_questions_one_by_one.json");
+      const response = await fetch("./公民.json");
       if (!response.ok) throw new Error("問題データを読み込めませんでした。");
 
       const allQuestions = await response.json();
@@ -87,60 +81,17 @@
       });
     }
 
-    const nextButton = document.getElementById("next");
-    const quizPageIsPresent = ["question", "choices", "result"].every(id =>
-      document.getElementById(id)
-    );
+    document.getElementById("next").addEventListener("click", () => {
+      if (questions.length === 0) return;
+      current = (current + 1) % questions.length;
+      showQuestion();
+    });
 
-    if (nextButton && quizPageIsPresent) {
-      nextButton.addEventListener("click", () => {
-        if (questions.length === 0) return;
-        current = (current + 1) % questions.length;
-        showQuestion();
-      });
-
-      start().catch(error => {
-        document.getElementById("question").textContent = error.message;
-        document.getElementById("choices").replaceChildren();
-        nextButton.disabled = true;
-      });
-    }
-
-    // input要素
-const inputElem = document.getElementById('example');
-
-// 埋め込む先の要素
-const currentValueElem = document.getElementById('current-value');
-
-// 現在の値を埋め込む関数
-const setCurrentValue = (val) => {
-  currentValueElem.innerText = val;
-}
-
-// inputイベント時に値をセットする関数
-const rangeOnChange = (e) =>{
-  setCurrentValue(e.target.value);
-}
-
-window.onload = () => {
-  // 変更に合わせてイベントを発火する
-  inputElem.addEventListener('input', rangeOnChange);
-  // ページ読み込み時の値をセット
-  setCurrentValue(inputElem.value);
-}
-
-const slider = document.getElementById("example");
-const nextLink = document.getElementById("next-link");
-const display = document.getElementById("current-value");
-
-function updateCount() {
-  const count = Number(slider.value);
-  display.textContent = count;
-  nextLink.href = `../all_m/?count=${count}`;
-}
-
-slider.addEventListener("input", updateCount);
-updateCount();
+    start().catch(error => {
+      document.getElementById("question").textContent = error.message;
+      document.getElementById("choices").replaceChildren();
+      document.getElementById("next").disabled = true;
+    });
   </script>
 </body>
 </html>
